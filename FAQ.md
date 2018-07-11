@@ -2,6 +2,10 @@
 
 This project uses the latest ECMAScript feature in server side. You need node v7.10.1 at least, but v8.x and above is recommended.
 
+## Why not Electron?
+
+Because of the package size. That's all.
+
 ## "Device is not an iOS device, or you have not installed frida on it"
 
 Make sure you have frida.re successfully installed. Also, check if the version on of frida on device matches. Frida offers both 32bit and 64bit version, wrong architecture will not work.
