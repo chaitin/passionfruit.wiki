@@ -1,0 +1,45 @@
+## Why node is complaining about syntax error?
+
+This project uses the latest ECMAScript feature in server side. You need node v7.10.1 at least, but v8.x and above is recommended.
+
+## "Device is not an iOS device, or you have not installed frida on it"
+
+Make sure you have frida.re successfully installed. Also, check if the version on of frida on device matches. Frida offers both 32bit and 64bit version, wrong architecture will not work.
+
+## Have problem with `npm install`?
+
+Users from China mainland may encounter network problem. Try npm mirrors like [cnpm](https://npm.taobao.org/). But some prebuilt packages may still need to be downloaded from GitHub, a reliable proxy would help.
+
+> 中国内地使用 npm 可能会遇到网络问题。请尝试[使用国内镜像加速安装](使用国内镜像加速安装)
+
+Besides, after updating source with `git pull`, or having nodejs engine upgraded, you may need to remove `node_modules` directory and re-run `npm install`.
+
+## "Error: Ambiguous name; it matches: ..."
+
+The app you're trying to attach has multiple processes, and frida couldn't decide which one to inject. You can try terminate the app via device gesture.
+
+## Failed to launch App
+
+You may see one of the following messages:
+
+* unexpectedly timed out while initializing suspended process
+* spawn already in progress for the specified identifier
+* Unexpected error while probing dyld of target process
+
+This is due to frida failed to spawn the process:
+
+```
+➜  ~ frida -U -f com.apple.mobileslideshow
+     ____
+    / _  |   Frida 11.0.13 - A world-class dynamic instrumentation toolkit
+   | (_| |
+    > _  |   Commands:
+   /_/ |_|       help      -> Displays the help system
+   . . . .       object?   -> Display information about 'object'
+   . . . .       exit/quit -> Exit
+   . . . .
+   . . . .   More info at http://www.frida.re/docs/home/
+Failed to spawn: unexpectedly timed out while initializing suspended process
+```
+
+If you keep seeing this, you can manually start App on iDevice and bring it to front. If App is already running, Passionfruit will try to attach it instead of spawn a new instance.
