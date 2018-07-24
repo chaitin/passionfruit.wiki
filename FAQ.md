@@ -30,7 +30,7 @@ You may see one of the following messages:
 * spawn already in progress for the specified identifier
 * Unexpected error while probing dyld of target process
 
-This is due to frida failed to spawn the process:
+This is due to frida failed to spawn the process(https://github.com/frida/frida-core/issues/193):
 
 ```
 ➜  ~ frida -U -f com.apple.mobileslideshow
