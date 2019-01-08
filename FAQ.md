@@ -22,6 +22,12 @@ Besides, after updating source with `git pull`, or having nodejs engine upgraded
 
 The app you're trying to attach has multiple processes, and frida couldn't decide which one to inject. You can try terminate the app via device gesture.
 
+## Snapshots cache missing
+
+https://github.com/chaitin/passionfruit/issues/39
+
+The file browser is based on process injection (instead of ssh), so it can't access locations outside the sandbox or protected by system. **Since iOS 11, `Library/Caches/Snapshots/` is no longer readable within app sandbox**.
+
 ## Failed to launch App
 
 You may see one of the following messages:
